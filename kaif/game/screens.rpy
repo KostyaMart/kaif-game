@@ -1618,3 +1618,23 @@ style slider_vbox:
 style slider_slider:
     variant "small"
     xsize 1800
+
+screen navigation_arrows():
+
+    zorder 200
+
+    textbutton "<":
+        xpos 30
+        ypos 500
+        background None
+        text_size 90
+        text_color "#ffffff"
+        action Rollback()
+
+    textbutton ">":
+        xpos 1800
+        ypos 500
+        background None
+        text_size 90
+        text_color "#ffffff"
+        action RollForward()

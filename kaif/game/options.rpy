@@ -209,3 +209,7 @@ init python:
 ## разделённые дробью.
 
 # define build.itch_project = "renpytom/test-project"
+init python:
+
+    config.keymap['dismiss'].append('K_RIGHT')
+    config.keymap['rollback'].append('K_LEFT')
