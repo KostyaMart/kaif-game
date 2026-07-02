@@ -1,31 +1,40 @@
 transform day1_pair_left:
-    xalign 0.28
-    yalign 1.0
-    zoom 0.54
+    xpos -0.12
+    xanchor 0.0
+    yalign 0.0
+    zoom 0.82
+    yoffset 95
 
 
 transform day1_pair_right:
-    xalign 0.72
-    yalign 1.0
-    zoom 0.54
+    xpos 1.12
+    xanchor 1.0
+    yalign 0.0
+    zoom 0.82
+    yoffset 95
 
 
 transform day1_single_center:
     xalign 0.5
-    yalign 1.0
-    zoom 0.54
+    yalign 0.0
+    zoom 0.92
+    yoffset 45
 
 
 transform day1_mac_left:
-    xalign 0.33
-    yalign 1.0
-    zoom 0.50
+    xpos -0.10
+    xanchor 0.0
+    yalign 0.0
+    zoom 0.80
+    yoffset 95
 
 
 transform day1_mac_right:
-    xalign 0.70
-    yalign 1.0
-    zoom 0.50
+    xpos 1.10
+    xanchor 1.0
+    yalign 0.0
+    zoom 0.80
+    yoffset 95
 
 
 label day_01:
@@ -309,7 +318,7 @@ label day_01_after_routes:
 
     dana "Арсений?!"
 
-    show dana_base at center
+    show dana_base at day1_single_center
 
     thought "Ебать. Это ж Дана!!"
     dana "Че ты тут делаешь?"
@@ -343,6 +352,8 @@ label day_01_after_routes:
 
     "Вдруг передо мной остановилась знакомая девушка."
 
+    show lerka_base at day1_single_center
+
     lerka "Арсений??"
     ars "Привет, Лерка."
 
@@ -362,6 +373,8 @@ label day_01_after_routes:
 
     lerka "Ладно, я тогда домой. До завтра."
     ars "Давай."
+
+    hide lerka_base
 
     "Добрался домой я уже поздним вечером."
     "Снял бриджи, лег на кровать и долго прокручивал день в голове."

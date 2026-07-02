@@ -23,4 +23,5 @@ image vovan_base = "images/characters/vovan/vovan_base.png"
 image marpi_base = "images/characters/marpi/marpi_base.png"
 image tina_base = "images/characters/tina/tina_base.png"
 image dana_base = "images/characters/dana/dana_base.png"
+image lerka_base = "images/characters/lerka/lerka_base.png"
 
