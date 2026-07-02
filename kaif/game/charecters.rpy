@@ -1,5 +1,5 @@
 define narrator = Character(None)
-define thought = Character(None, what_italic=True)
+define thought = Character(None, what_prefix="~ ")
 
 define ars = Character("Арсений")
 define vovan = Character("Вован")

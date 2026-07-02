@@ -1,13 +1,31 @@
 transform day1_pair_left:
     xalign 0.28
     yalign 1.0
-    zoom 0.58
+    zoom 0.54
 
 
 transform day1_pair_right:
     xalign 0.72
     yalign 1.0
-    zoom 0.58
+    zoom 0.54
+
+
+transform day1_single_center:
+    xalign 0.5
+    yalign 1.0
+    zoom 0.54
+
+
+transform day1_mac_left:
+    xalign 0.33
+    yalign 1.0
+    zoom 0.50
+
+
+transform day1_mac_right:
+    xalign 0.70
+    yalign 1.0
+    zoom 0.50
 
 
 label day_01:
@@ -181,7 +199,7 @@ label day_01_eco:
     vovan "Условие крутое, но будет серьезная плата. Ты согласен?"
 
     menu:
-        "Выбери реакцию"
+        "Выбери реакцию?"
         "Да":
             ars "Смотря какая плата, но звучит интересно."
         "Нет":
@@ -192,7 +210,7 @@ label day_01_eco:
     vovan "Ладно, давай последний."
 
     menu:
-        "Итоговый ответ Вовану"
+        "Итоговый ответ Вовану?"
         "Норм, давай дальше":
             ars "Все, хорош, пойдем лучше прогуляемся молча."
         "Меня это бесит":
@@ -220,7 +238,7 @@ label day_01_mac:
 
     thought "Бля, тут никого из наших."
 
-    show marpi_base at center
+    show marpi_base at day1_mac_left
 
     thought "Ебать, Марпи!"
     marpi "Арсик, это пиздец, че ты тут делаешь?!"
@@ -233,7 +251,7 @@ label day_01_mac:
     marpi "Сейчас еще кое-кто выйдет."
     thought "Она?"
 
-    show tina_base at right
+    show tina_base at day1_mac_right
 
     thought "Ебать, Тинки Винки!"
 
@@ -398,7 +416,7 @@ label day_01_censored_loop:
     "????????????????????????????????????????????????????????????"
 
     menu:
-        "Финальный выбор"
+        "Финальный выбор?"
         "Пощадить Мишу":
             jump day_01_end
         "Выдрочиться до конца":
