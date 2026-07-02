@@ -1624,16 +1624,20 @@ screen navigation_arrows():
     zorder 200
 
     textbutton "<":
-        xpos 30
-        ypos 500
+        xalign 0.0
+        xoffset 30
+        yalign 1.0
+        yoffset -40
         background None
         text_size 90
         text_color "#ffffff"
         action Rollback()
 
     textbutton ">":
-        xpos 1800
-        ypos 500
+        xalign 1.0
+        xoffset -30
+        yalign 1.0
+        yoffset -40
         background None
         text_size 90
         text_color "#ffffff"
