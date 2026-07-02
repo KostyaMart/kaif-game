@@ -1,2 +1,11 @@
 define narrator = Character(None)
 define thought = Character(None, what_italic=True)
+
+define ars = Character("Арсений")
+define vovan = Character("Вован")
+define liza = Character("Лиза")
+define marpi = Character("Марпи")
+define tina = Character("Тина")
+define dana = Character("Дана")
+define lerka = Character("Лерка")
+define misha = Character("Михал Палыч")
