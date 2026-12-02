@@ -163,9 +163,10 @@ style say_label:
 
 style say_ctc:
     color gui.accent_color
+    font "DejaVuSans.ttf"
     size 54
-    xalign 0.97
-    yalign 0.88
+    xalign 0.93
+    yalign 0.78
 
 style say_dialogue:
     properties gui.text_properties("dialogue")
