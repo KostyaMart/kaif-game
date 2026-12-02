@@ -84,9 +84,29 @@ transform vignette_breathe:
         ease 5.0 alpha 0.80
         repeat
 
+## Пылинки в воздухе: нейтральные, очень слабые.
+transform dust_layer:
+    alpha 0.35
+
+## Медленное "дыхание" фона главного и игрового меню.
+transform menu_bg_drift:
+    xalign 0.5 yalign 0.5 zoom 1.02
+    block:
+        ease 14.0 zoom 1.06
+        ease 14.0 zoom 1.02
+        repeat
+
+## Слоты сохранения: появление по очереди.
+transform slot_in(delay=0.0):
+    alpha 0.0 yoffset 24
+    pause delay
+    easein 0.45 alpha 1.0 yoffset 0
+
 screen atmosphere():
     zorder -5
     add Transform("images/fx/vignette.png", xysize=(3840, 2160)) at vignette_breathe
+    add SnowBlossom(Transform("images/fx/dust.png", zoom=1.4), count=22, border=60,
+        xspeed=(-14, 14), yspeed=(-26, -6), start=8, fast=True) at dust_layer
     add Tile("images/fx/grain.png", size=(4352, 2672)) at grain_flicker
 
 
