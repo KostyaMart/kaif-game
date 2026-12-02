@@ -71,6 +71,7 @@ label day_02:
     "Я никогда тут не был, поэтому сначала повернул не туда, куда надо."
 
     scene bg day2_109_main
+    show fg_109_sofa zorder 1 at bg_drift
     with dissolve
 
     "Повернув в нужную сторону, я увидел достаточно большой просторный зал."
@@ -84,7 +85,7 @@ label day_02:
     "Время — 11:59."
     thought "Фух, заебыся."
 
-    show lerka_base at day1_single_center
+    show lerka_base at day2_109_seated
     with dissolve
 
     "Я подошёл к Лере, она встала, чтобы обнять меня."
@@ -404,8 +405,9 @@ label day_02_lerka_tell_story:
 label day_02_lerka_bad_date:
 
     scene bg day2_109_main
+    show fg_109_sofa zorder 1 at bg_drift
     with dissolve
-    show lerka_base at day1_single_center
+    show lerka_base at day2_109_seated
     with dissolve
 
     "Лерка посмотрела в телефон, а потом резко на меня."
@@ -442,8 +444,9 @@ label day_02_lerka_bad_date:
 label day_02_lerka_good_date:
 
     scene bg day2_109_main
+    show fg_109_sofa zorder 1 at bg_drift
     with dissolve
-    show lerka_base at day1_single_center
+    show lerka_base at day2_109_seated
     with dissolve
 
     lerka "Ты очень интересный собеседник."

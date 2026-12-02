@@ -111,6 +111,33 @@ transform day1_single_center:
     on hide:
         easeout 0.35 alpha 0.0
 
+## Сидящая за диваном (109): ниже стоячей позиции, а нижнюю часть закрывает
+## спинка дивана - слой fg_109_sofa рисуется поверх спрайта (zorder 1).
+define SOFA_BACK_Y = 750
+
+transform day2_109_seated:
+    xpos 1920 xanchor SPRITE_CENTER_X yanchor 0.0 ypos -15 zoom 0.78
+    on show:
+        alpha 0.0 yoffset 40
+        easein 0.7 alpha 1.0 yoffset 0
+        block:
+            ease 3.4 yoffset -5
+            ease 3.4 yoffset 0
+            repeat
+    on replace:
+        alpha 1.0
+        block:
+            ease 3.4 yoffset -5
+            ease 3.4 yoffset 0
+            repeat
+    on hide:
+        easeout 0.35 alpha 0.0
+
+image fg_109_sofa = Composite(
+    (3840, 2160),
+    (0, SOFA_BACK_Y), Crop((0, SOFA_BACK_Y, 3840, 2160 - SOFA_BACK_Y), "images/backgrounds/background_109_main.png")
+)
+
 transform day1_pair_left:
     xpos 1228 xanchor SPRITE_CENTER_X yanchor 0.0 ypos int(SPRITE_BAR_Y - SPRITE_CROTCH * 0.74) zoom 0.74
     on show:
