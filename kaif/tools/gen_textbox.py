@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Нижняя панель диалога gui/textbox.png (3840x690): многослойная чернильная панель."""
+"""Нижняя панель диалога gui/textbox.png (3840x690): чернильная панель без орнаментов."""
 import math, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from uilib import *
@@ -91,153 +91,9 @@ img = Image.alpha_composite(img, solid(SZ, GAA, rim, 0.75))
 rim2 = ImageChops.subtract(shift(mask_main, 0, 4), shift(mask_main, 0, 9))
 img = Image.alpha_composite(img, solid(SZ, BLACK, rim2, 0.55))
 
-# ---------- линии, засечки, орнамент (суперсэмплинг)
+# ---------- орнамента нет: только фактура, кромка и брызги туши
 BW, BH = W * S, H * S
-orn_g = Image.new("L", (BW, BH), 0)       # серые штрихи
-orn_g2 = Image.new("L", (BW, BH), 0)      # приглушённые штрихи
-orn_a = Image.new("L", (BW, BH), 0)       # акцент
-orn_w = Image.new("L", (BW, BH), 0)       # белые блики
-dg, dg2, da, dw = (ImageDraw.Draw(i) for i in (orn_g, orn_g2, orn_a, orn_w))
-c_g = Image.new("L", (BW, BH), 0); c_g2 = Image.new("L", (BW, BH), 0); c_a = Image.new("L", (BW, BH), 0)
-cg, cg2, ca = ImageDraw.Draw(c_g), ImageDraw.Draw(c_g2), ImageDraw.Draw(c_a)
-
-def P(x, y):
-    return (x * S, y * S)
-
-# двойная линия вдоль верха, следует мягкой волне края
-LX0, LX1 = 300, W - 300
-for off, wd, dr in ((30, 3.0, cg), (42, 1.6, cg2)):
-    pts = [P(x, Y0 + off + p_calm[x] * 0.9) for x in range(LX0, LX1)]
-    stroke(dr, pts, wd * S)
-# разрыв линий под орнаментом по центру
-gap = 150
-cxm = W // 2
-for dr in (cg, cg2):
-    dr.rectangle((P(cxm - gap, Y0 + 20) + P(cxm + gap, Y0 + 56)), fill=0)
-# центральная виньетка: ромб-акцент, два малых ромба, засечки
-yc = Y0 + 36 + p_calm[cxm] * 0.9
-diamond(ca, *P(cxm, yc), 13 * S)
-diamond(cg, *P(cxm, yc), 22 * S)
-diamond(ca, *P(cxm, yc), 13 * S)
-cg.polygon([P(cxm - 5, yc), P(cxm, yc - 6), P(cxm + 5, yc), P(cxm, yc + 6)], fill=0)
-for sgn in (-1, 1):
-    diamond(cg, *P(cxm + sgn * 62, yc), 6 * S)
-    diamond(cg2, *P(cxm + sgn * 98, yc), 4 * S)
-    stroke(cg, [P(cxm + sgn * (78 + i), yc) for i in range(0, 60)], 2.4 * S, 1.0 * S)
-    for k in range(3):
-        stroke(cg2, [P(cxm + sgn * (150 + 18 * k), yc - 8 + j) for j in range(16)], 1.8 * S)
-
-# уголки (двойные «скобки») по четырём углам внутреннего поля
-def bracket(x, y, sx, sy, long=130, inner=60):
-    for off, wd, dr in ((0, 3.4, dg), (12, 1.8, dg2)):
-        stroke(dr, [P(x + sx * (off + i), y + sy * off) for i in range(long - off)], wd * S, wd * S * 0.5)
-        stroke(dr, [P(x + sx * off, y + sy * (off + i)) for i in range(long - off - 30)], wd * S, wd * S * 0.5)
-    diamond(da, *P(x + sx * 28, y + sy * 28), 6 * S)
-    dg.ellipse((P(x - 6, y - 6) + P(x + 6, y + 6)), fill=255)
-
-bracket(LX0 - 70, Y0 + 30, 1, 1)
-bracket(LX1 + 70, Y0 + 30, -1, 1)
-bracket(LX0 - 70, H - 42, 1, -1, long=100)
-bracket(LX1 + 70, H - 42, -1, -1, long=100)
-
-# ---- завитки (S-виньетка) слева; справа зеркалим
-def draw_flourish(cx, cy, L=250, r0=46):
-    pts, nsp, (scx, scy, sr) = flourish_half(L, r0, 1.6, S)
-    total = len(pts)
-    def wf(t):
-        return (1.5 + 9.0 * math.sin(math.pi * min(1, t * 1.0 + 0.04)) ** 1.3) * 0.62 * S if t < 0.62 else \
-               (7.2 * (1 - (t - 0.62) / 0.38) ** 0.8 + 1.4) * 0.62 * S
-    for rot in (0, 1):
-        sgn = -1 if rot else 1
-        P2 = [(cx + sgn * x, cy + sgn * y) for x, y in pts]
-        P2 = [(x if True else x, y) for x, y in P2]
-        # P2 в координатах суперсэмпла: смещаем центр
-        P2 = [(cx * S + sgn * x, cy * S + sgn * y) for x, y in pts]
-        stroke(dg, P2, 0, wfun=wf)
-        # капля на конце завитка
-        tx, ty = P2[-1]
-        dg.ellipse((tx - 4.5 * S, ty - 4.5 * S, tx + 4.5 * S, ty + 4.5 * S), fill=255)
-        # листья вдоль линии
-        for k, (u, side, ln) in enumerate(((0.22, -1, 46), (0.42, 1, 34), (0.58, -1, 26))):
-            i = int(u * L * S)
-            bx, by = P2[i]
-            ang = math.atan2(P2[min(total - 1, i + 6)][1] - P2[i][1], P2[min(total - 1, i + 6)][0] - P2[i][0])
-            ang += sgn * side * 0.8 * (1 if rot == 0 else 1)
-            dg2.polygon(teardrop(bx, by, ln * S, ln * 0.42 * S, ang), fill=255)
-    # центр: ромб + кольцо
-    diamond(dg, cx * S, cy * S, 26 * S)
-    diamond(da, cx * S, cy * S, 17 * S)
-    diamond(dg, cx * S, cy * S, 8 * S, fill=0)
-    diamond(da, cx * S, cy * S, 9 * S)
-    for sgn in (-1, 1):
-        dg2.ellipse(((cx + sgn * 44) * S - 4 * S, cy * S - 4 * S, (cx + sgn * 44) * S + 4 * S, cy * S + 4 * S), fill=255)
-
-FY = Y0 + 300
-draw_flourish(425, FY)
-
-# засечки-«линейка» вдоль левой границы текста
-TX = 742
-for i, y in enumerate(range(Y0 + 120, H - 40, 17)):
-    ln = (26 if i % 4 == 0 else (14 if i % 2 == 0 else 8))
-    dr = dg if i % 4 == 0 else dg2
-    stroke(dr, [P(TX - j, y) for j in range(ln)], 2.0 * S)
-# левая вертикальная направляющая
-stroke(dg2, [P(TX + 1, y) for y in range(Y0 + 110, H - 36)], 1.6 * S)
-
-# мелкие точки-капли
-for _ in range(70):
-    x = rnd.choice([rnd.randint(180, 780), rnd.randint(W - 780, W - 180)])
-    y = rnd.randint(Y0 + 70, H - 20)
-    r = rnd.uniform(0.8, 2.6) * S
-    dg2.ellipse((x * S - r, y * S - r, x * S + r, y * S + r), fill=255)
-
-# зеркало левых элементов на правую сторону (кроме центрального и линейки справа)
-def mirror_half(im, keep_center=True):
-    m = im.transpose(Image.FLIP_LEFT_RIGHT)
-    # левая половина исходного + зеркальная
-    out = im.copy()
-    half = BW // 2
-    right = m.crop((half, 0, BW, BH))
-    out.paste(right, (half, 0))
-    return out
-
-# левая часть (x < W/2 - 600) отражается; центр остаётся прежним
-def mirror_sides(im):
-    lim = BW // 2 - 600 * S
-    m = im.transpose(Image.FLIP_LEFT_RIGHT)
-    out = im.copy()
-    out.paste(m.crop((BW - lim, 0, BW, BH)).transpose(Image.FLIP_LEFT_RIGHT).transpose(Image.FLIP_LEFT_RIGHT), (BW - lim, 0))
-    return out
-
-orn_masks = {}
-for name, im, cim in (("g", orn_g, c_g), ("g2", orn_g2, c_g2), ("a", orn_a, c_a)):
-    left = im.crop((0, 0, 1150 * S, BH))
-    ml = left.transpose(Image.FLIP_LEFT_RIGHT)
-    im.paste(ImageChops.lighter(im.crop((BW - 1150 * S, 0, BW, BH)), ml), (BW - 1150 * S, 0))
-    orn_masks[name] = ImageChops.lighter(im, cim).resize(SZ, Image.LANCZOS)
-
-mg, mg2, ma = orn_masks["g"], orn_masks["g2"], orn_masks["a"]
 clip = mask_scale(mask_main, 1.0)
-img = Image.alpha_composite(img, solid(SZ, BLACK, ImageChops.multiply(ImageChops.offset(mg, 0, 3), clip), 0.55))
-img = Image.alpha_composite(img, solid(SZ, G88, ImageChops.multiply(mg2, clip), 0.62))
-img = Image.alpha_composite(img, solid(SZ, GC4, ImageChops.multiply(mg, clip), 0.80))
-img = Image.alpha_composite(img, solid(SZ, ACC, ImageChops.multiply(ma, clip), 0.95))
-# тонкий светлый блик на акцентных ромбах
-img = Image.alpha_composite(img, solid(SZ, HOV, ImageChops.multiply(ma.filter(ImageFilter.MinFilter(5)), clip), 0.5))
-
-# ---------- крупные призрачные дуги по низу углов (глубина, силуэтный орнамент)
-ghost = Image.new("L", (BW, BH), 0)
-dgh = ImageDraw.Draw(ghost)
-for cxg, sgn in ((0, 1), (W, -1)):
-    for r in (240, 300, 360, 430):
-        dgh.arc(((cxg - r) * S, (H + 20 - r) * S, (cxg + r) * S, (H + 20 + r) * S), 180, 360, fill=255, width=3 * S)
-    for r in (270, 330, 395):
-        for a in range(180, 360, 6):
-            ang = math.radians(a)
-            x = cxg + r * math.cos(ang); y = H + 20 + r * math.sin(ang)
-            dgh.ellipse(((x - 3) * S, (y - 3) * S, (x + 3) * S, (y + 3) * S), fill=255)
-ghost = ghost.resize(SZ, Image.LANCZOS)
-img = Image.alpha_composite(img, solid(SZ, GAA, ImageChops.multiply(ghost, clip), 0.10))
 
 # ---------- брызги туши над краем
 splat = Image.new("L", (BW, BH), 0)
@@ -248,7 +104,7 @@ for _ in range(34):
     r = rnd.uniform(1.2, 4.2) * S
     ds.ellipse((x * S - r, y * S - r * 0.8, x * S + r, y * S + r * 0.8), fill=255)
 splat = splat.resize(SZ, Image.LANCZOS)
-img = Image.alpha_composite(img, solid(SZ, (8, 10, 11), splat, 0.85))
+img = Image.alpha_composite(img, solid(SZ, (8, 8, 8), splat, 0.85))
 
 # ---------- финальное зерно по всей панели (только яркость, цвета не меняем)
 gr = white_noise(W, H).filter(ImageFilter.GaussianBlur(0.5))
