@@ -70,29 +70,36 @@ image bg day3_notarius = "bg day2_notarius"
 image bg day3_playground_night = "bg day2_109_dark"
 
 ## Спрайты лежат на квадратных холстах 4096x4096, фигура занимает центральную
-## полосу. Обрезаем холст по фигуре, чтобы позиции и масштаб были предсказуемыми.
-## Рамка одна для всех, поэтому относительный рост персонажей сохраняется.
-## (Нижний край Лерки ниже: на её холсте внизу есть лишняя тонкая линия.)
+## полосу. Холст обрезается по фигуре, а ниже паха спрайт отрезается: эту часть
+## всё равно закрывает нижний бар с текстом. Верхний край бара проходит по паху.
+##
+## sprite(path, top, feet): top и feet - верх головы и подошвы фигуры на холсте.
+## Пах считается на ~52% высоты фигуры; запас SPRITE_MARGIN уходит под бар.
+define SPRITE_BAR_Y = 1620      # y верхнего края нижнего бара (2160 - 555 + неровность края)
+define SPRITE_MARGIN = 45       # сколько пикселей холста ниже паха прячется под баром
+
 init python:
-    def sprite(path, bottom=4060):
+    def sprite(path, top, feet):
+        crotch = top + 0.52 * (feet - top)
+        bottom = int(crotch + SPRITE_MARGIN)
         return im.Crop(path, (1350, 60, 1450, bottom - 60))
 
-image liza_base = sprite("images/characters/liza/liza_base.png")
-image vovan_base = sprite("images/characters/vovan/vovan_base.png")
-image marpi_base = sprite("images/characters/marpi/marpi_base.png")
-image tina_base = sprite("images/characters/tina/tina_base.png")
-image dana_base = sprite("images/characters/dana/dana_base.png")
-image lerka_base = sprite("images/characters/lerka/lerka_base.png", bottom=4000)
-image yulia_base = sprite("images/characters/yulya/ukats_default.png")
+image liza_base = sprite("images/characters/liza/liza_base.png", 86, 3981)
+image vovan_base = sprite("images/characters/vovan/vovan_base.png", 115, 4021)
+image marpi_base = sprite("images/characters/marpi/marpi_base.png", 150, 4022)
+image tina_base = sprite("images/characters/tina/tina_base.png", 149, 4034)
+image dana_base = sprite("images/characters/dana/dana_base.png", 130, 4021)
+image lerka_base = sprite("images/characters/lerka/lerka_base.png", 169, 3964)
+image yulia_base = sprite("images/characters/yulya/ukats_default.png", 103, 4006)
 
-## Высота кадра 2160. Фигура после обрезки ~4000 px, ноги у нижнего края экрана.
+## Позиция: низ обрезанного спрайта = верхний край бара + запас под баром.
 ## Каждая позиция: плавное появление со смещением снизу, затем лёгкое "дыхание"
 ## (микродвижение), и плавное исчезновение при hide.
-## Параметры позиции (xalign, zoom) записаны явно в каждом трансформе: события
+## Параметры позиции записаны явно в каждом трансформе: события
 ## show/hide/replace в ATL не передаются во вложенные трансформы.
 
 transform day1_single_center:
-    xalign 0.5 yalign 1.0 zoom 0.52
+    xalign 0.5 yanchor 1.0 ypos int(SPRITE_BAR_Y + SPRITE_MARGIN * 0.78) zoom 0.78
     on show:
         alpha 0.0 yoffset 40
         easein 0.7 alpha 1.0 yoffset 0
@@ -110,7 +117,7 @@ transform day1_single_center:
         easeout 0.35 alpha 0.0
 
 transform day1_pair_left:
-    xalign 0.25 yalign 1.0 zoom 0.5
+    xalign 0.25 yanchor 1.0 ypos int(SPRITE_BAR_Y + SPRITE_MARGIN * 0.74) zoom 0.74
     on show:
         alpha 0.0 yoffset 40
         easein 0.7 alpha 1.0 yoffset 0
@@ -128,7 +135,7 @@ transform day1_pair_left:
         easeout 0.35 alpha 0.0
 
 transform day1_pair_right:
-    xalign 0.75 yalign 1.0 zoom 0.5
+    xalign 0.75 yanchor 1.0 ypos int(SPRITE_BAR_Y + SPRITE_MARGIN * 0.74) zoom 0.74
     on show:
         alpha 0.0 yoffset 40
         easein 0.7 alpha 1.0 yoffset 0
@@ -146,7 +153,7 @@ transform day1_pair_right:
         easeout 0.35 alpha 0.0
 
 transform day1_mac_left:
-    xalign 0.22 yalign 1.0 zoom 0.5
+    xalign 0.22 yanchor 1.0 ypos int(SPRITE_BAR_Y + SPRITE_MARGIN * 0.74) zoom 0.74
     on show:
         alpha 0.0 yoffset 40
         easein 0.7 alpha 1.0 yoffset 0
@@ -164,7 +171,7 @@ transform day1_mac_left:
         easeout 0.35 alpha 0.0
 
 transform day1_mac_right:
-    xalign 0.78 yalign 1.0 zoom 0.5
+    xalign 0.78 yanchor 1.0 ypos int(SPRITE_BAR_Y + SPRITE_MARGIN * 0.74) zoom 0.74
     on show:
         alpha 0.0 yoffset 40
         easein 0.7 alpha 1.0 yoffset 0
@@ -182,7 +189,7 @@ transform day1_mac_right:
         easeout 0.35 alpha 0.0
 
 transform day2_group_left:
-    xalign 0.1 yalign 1.0 zoom 0.46
+    xalign 0.1 yanchor 1.0 ypos int(SPRITE_BAR_Y + SPRITE_MARGIN * 0.66) zoom 0.66
     on show:
         alpha 0.0 yoffset 40
         easein 0.7 alpha 1.0 yoffset 0
@@ -200,7 +207,7 @@ transform day2_group_left:
         easeout 0.35 alpha 0.0
 
 transform day2_group_left_center:
-    xalign 0.3 yalign 1.0 zoom 0.46
+    xalign 0.3 yanchor 1.0 ypos int(SPRITE_BAR_Y + SPRITE_MARGIN * 0.66) zoom 0.66
     on show:
         alpha 0.0 yoffset 40
         easein 0.7 alpha 1.0 yoffset 0
@@ -218,7 +225,7 @@ transform day2_group_left_center:
         easeout 0.35 alpha 0.0
 
 transform day2_group_center:
-    xalign 0.5 yalign 1.0 zoom 0.46
+    xalign 0.5 yanchor 1.0 ypos int(SPRITE_BAR_Y + SPRITE_MARGIN * 0.66) zoom 0.66
     on show:
         alpha 0.0 yoffset 40
         easein 0.7 alpha 1.0 yoffset 0
@@ -236,7 +243,7 @@ transform day2_group_center:
         easeout 0.35 alpha 0.0
 
 transform day2_group_right_center:
-    xalign 0.7 yalign 1.0 zoom 0.46
+    xalign 0.7 yanchor 1.0 ypos int(SPRITE_BAR_Y + SPRITE_MARGIN * 0.66) zoom 0.66
     on show:
         alpha 0.0 yoffset 40
         easein 0.7 alpha 1.0 yoffset 0
@@ -254,7 +261,7 @@ transform day2_group_right_center:
         easeout 0.35 alpha 0.0
 
 transform day2_group_right:
-    xalign 0.9 yalign 1.0 zoom 0.46
+    xalign 0.9 yanchor 1.0 ypos int(SPRITE_BAR_Y + SPRITE_MARGIN * 0.66) zoom 0.66
     on show:
         alpha 0.0 yoffset 40
         easein 0.7 alpha 1.0 yoffset 0
