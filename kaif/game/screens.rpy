@@ -364,6 +364,8 @@ style navigation_button:
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
+    idle_color "#c4c4c4"
+    outlines [ (4, "#000000aa", 2, 2) ]
 
 
 ## Экран главного меню #########################################################
@@ -436,6 +438,7 @@ style main_menu_version:
     properties gui.text_properties("version")
     color "#ffffffaa"
     size 42
+    xalign 0.0
     xoffset 8
 
 
