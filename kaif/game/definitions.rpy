@@ -116,7 +116,7 @@ transform day1_single_center:
 define SOFA_BACK_Y = 750
 
 transform day2_109_seated:
-    xpos 1920 xanchor SPRITE_CENTER_X yanchor 0.0 ypos -15 zoom 0.78
+    xpos 1920 xanchor SPRITE_CENTER_X yanchor 0.0 ypos 225 zoom 0.78
     on show:
         alpha 0.0 yoffset 40
         easein 0.7 alpha 1.0 yoffset 0
