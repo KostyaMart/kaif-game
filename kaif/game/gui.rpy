@@ -216,7 +216,7 @@ define gui.choice_button_borders = Borders(300, 15, 300, 15)
 define gui.choice_button_text_font = gui.text_font
 define gui.choice_button_text_size = gui.text_size
 define gui.choice_button_text_xalign = 0.5
-define gui.choice_button_text_idle_color = '#888888'
+define gui.choice_button_text_idle_color = '#d4d4d4'
 define gui.choice_button_text_hover_color = "#ffffff"
 define gui.choice_button_text_insensitive_color = '#8888887f'
 
@@ -262,7 +262,7 @@ define gui.skip_ypos = 30
 define gui.notify_ypos = 135
 
 ## Интервал между выборами в меню.
-define gui.choice_spacing = 66
+define gui.choice_spacing = 36
 
 ## Кнопки в секции навигации главного и игрового меню.
 define gui.navigation_spacing = 12
