@@ -71,7 +71,6 @@ label day_02:
     "Я никогда тут не был, поэтому сначала повернул не туда, куда надо."
 
     scene bg day2_109_main
-    show fg_109_sofa zorder 1 at bg_drift
     with dissolve
 
     "Повернув в нужную сторону, я увидел достаточно большой просторный зал."
@@ -405,7 +404,6 @@ label day_02_lerka_tell_story:
 label day_02_lerka_bad_date:
 
     scene bg day2_109_main
-    show fg_109_sofa zorder 1 at bg_drift
     with dissolve
     show lerka_base at day2_109_seated
     with dissolve
@@ -444,7 +442,6 @@ label day_02_lerka_bad_date:
 label day_02_lerka_good_date:
 
     scene bg day2_109_main
-    show fg_109_sofa zorder 1 at bg_drift
     with dissolve
     show lerka_base at day2_109_seated
     with dissolve
