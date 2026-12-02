@@ -98,12 +98,14 @@ screen say(who, what):
 
     window:
         id "window"
+        at say_window_in
 
         if who is not None:
 
             window:
                 id "namebox"
                 style "namebox"
+                at namebox_in
                 text who id "who"
 
         text what id "what"
@@ -208,8 +210,11 @@ screen choice(items):
     style_prefix "choice"
 
     vbox:
-        for i in items:
-            textbutton i.caption action i.action
+        for n, i in enumerate(items):
+            fixed:
+                at choice_in(0.15 + n * 0.14)
+                fit_first True
+                textbutton i.caption action i.action at btn_hover_center
 
 
 style choice_vbox is vbox
@@ -246,14 +251,14 @@ screen quick_menu():
             style_prefix "quick"
             style "quick_menu"
 
-            textbutton _("Назад") action Rollback()
-            textbutton _("История") action ShowMenu('history')
-            textbutton _("Пропуск") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("Авто") action Preference("auto-forward", "toggle")
-            textbutton _("Сохранить") action ShowMenu('save')
-            textbutton _("Б.Сохр") action QuickSave()
-            textbutton _("Б.Загр") action QuickLoad()
-            textbutton _("Опции") action ShowMenu('preferences')
+            textbutton _("Назад") action Rollback() at btn_hover_center
+            textbutton _("История") action ShowMenu('history') at btn_hover_center
+            textbutton _("Пропуск") action Skip() alternate Skip(fast=True, confirm=True) at btn_hover_center
+            textbutton _("Авто") action Preference("auto-forward", "toggle") at btn_hover_center
+            textbutton _("Сохранить") action ShowMenu('save') at btn_hover_center
+            textbutton _("Б.Сохр") action QuickSave() at btn_hover_center
+            textbutton _("Б.Загр") action QuickLoad() at btn_hover_center
+            textbutton _("Опции") action ShowMenu('preferences') at btn_hover_center
 
 
 ## Данный код гарантирует, что экран быстрого меню будет показан в игре в любое
@@ -299,38 +304,38 @@ screen navigation():
 
         if main_menu:
 
-            textbutton _("Начать") action Start()
+            textbutton _("Начать") action Start() at btn_hover
 
         else:
 
-            textbutton _("История") action ShowMenu("history")
+            textbutton _("История") action ShowMenu("history") at btn_hover
 
-            textbutton _("Сохранить") action ShowMenu("save")
+            textbutton _("Сохранить") action ShowMenu("save") at btn_hover
 
-        textbutton _("Загрузить") action ShowMenu("load")
+        textbutton _("Загрузить") action ShowMenu("load") at btn_hover
 
-        textbutton _("Настройки") action ShowMenu("preferences")
+        textbutton _("Настройки") action ShowMenu("preferences") at btn_hover
 
         if _in_replay:
 
-            textbutton _("Завершить повтор") action EndReplay(confirm=True)
+            textbutton _("Завершить повтор") action EndReplay(confirm=True) at btn_hover
 
         elif not main_menu:
 
-            textbutton _("Главное меню") action MainMenu()
+            textbutton _("Главное меню") action MainMenu() at btn_hover
 
-        textbutton _("Об игре") action ShowMenu("about")
+        textbutton _("Об игре") action ShowMenu("about") at btn_hover
 
         if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
 
             ## Помощь не необходима и не относится к мобильным устройствам.
-            textbutton _("Помощь") action ShowMenu("help")
+            textbutton _("Помощь") action ShowMenu("help") at btn_hover
 
         if renpy.variant("pc"):
 
             ## Кнопка выхода блокирована в iOS и не нужна на Android и в веб-
             ## версии.
-            textbutton _("Выход") action Quit(confirm=not main_menu)
+            textbutton _("Выход") action Quit(confirm=not main_menu) at btn_hover
 
 
 style navigation_button is gui_button
@@ -364,12 +369,15 @@ screen main_menu():
 
     ## Оператор use включает отображение другого экрана в данном. Актуальное
     ## содержание главного меню находится на экране навигации.
-    use navigation
+    fixed:
+        at menu_slide_in
+        use navigation
 
     if gui.show_name:
 
         vbox:
             style "main_menu_vbox"
+            at title_fade_in
 
             text "[config.name!t]":
                 style "main_menu_title"
@@ -436,6 +444,7 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
             frame:
                 style "game_menu_content_frame"
+                at content_in
 
                 if scroll == "viewport":
 
@@ -1631,6 +1640,7 @@ screen navigation_arrows():
         background None
         text_size 90
         text_color "#ffffff"
+        at arrow_idle
         action Rollback()
 
     textbutton ">":
@@ -1641,4 +1651,5 @@ screen navigation_arrows():
         background None
         text_size 90
         text_color "#ffffff"
+        at arrow_idle
         action RollForward()

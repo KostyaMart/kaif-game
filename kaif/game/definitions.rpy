@@ -75,7 +75,7 @@ image bg day3_playground_night = "bg day2_109_dark"
 ## (Нижний край Лерки ниже: на её холсте внизу есть лишняя тонкая линия.)
 init python:
     def sprite(path, bottom=4060):
-        return im.Crop((1350, 60, 1450, bottom - 60), path)
+        return im.Crop(path, (1350, 60, 1450, bottom - 60))
 
 image liza_base = sprite("images/characters/liza/liza_base.png")
 image vovan_base = sprite("images/characters/vovan/vovan_base.png")
@@ -86,46 +86,187 @@ image lerka_base = sprite("images/characters/lerka/lerka_base.png", bottom=4000)
 image yulia_base = sprite("images/characters/yulya/ukats_default.png")
 
 ## Высота кадра 2160. Фигура после обрезки ~4000 px, ноги у нижнего края экрана.
-transform sprite_base(z):
-    yalign 1.0
-    zoom z
+## Каждая позиция: плавное появление со смещением снизу, затем лёгкое "дыхание"
+## (микродвижение), и плавное исчезновение при hide.
+## Параметры позиции (xalign, zoom) записаны явно в каждом трансформе: события
+## show/hide/replace в ATL не передаются во вложенные трансформы.
 
 transform day1_single_center:
-    sprite_base(0.52)
-    xalign 0.5
+    xalign 0.5 yalign 1.0 zoom 0.52
+    on show:
+        alpha 0.0 yoffset 40
+        easein 0.7 alpha 1.0 yoffset 0
+        block:
+            ease 3.4 yoffset -7
+            ease 3.4 yoffset 0
+            repeat
+    on replace:
+        alpha 1.0
+        block:
+            ease 3.4 yoffset -7
+            ease 3.4 yoffset 0
+            repeat
+    on hide:
+        easeout 0.35 alpha 0.0
 
 transform day1_pair_left:
-    sprite_base(0.50)
-    xalign 0.25
+    xalign 0.25 yalign 1.0 zoom 0.5
+    on show:
+        alpha 0.0 yoffset 40
+        easein 0.7 alpha 1.0 yoffset 0
+        block:
+            ease 3.4 yoffset -7
+            ease 3.4 yoffset 0
+            repeat
+    on replace:
+        alpha 1.0
+        block:
+            ease 3.4 yoffset -7
+            ease 3.4 yoffset 0
+            repeat
+    on hide:
+        easeout 0.35 alpha 0.0
 
 transform day1_pair_right:
-    sprite_base(0.50)
-    xalign 0.75
+    xalign 0.75 yalign 1.0 zoom 0.5
+    on show:
+        alpha 0.0 yoffset 40
+        easein 0.7 alpha 1.0 yoffset 0
+        block:
+            ease 3.4 yoffset -7
+            ease 3.4 yoffset 0
+            repeat
+    on replace:
+        alpha 1.0
+        block:
+            ease 3.4 yoffset -7
+            ease 3.4 yoffset 0
+            repeat
+    on hide:
+        easeout 0.35 alpha 0.0
 
 transform day1_mac_left:
-    sprite_base(0.50)
-    xalign 0.22
+    xalign 0.22 yalign 1.0 zoom 0.5
+    on show:
+        alpha 0.0 yoffset 40
+        easein 0.7 alpha 1.0 yoffset 0
+        block:
+            ease 3.4 yoffset -7
+            ease 3.4 yoffset 0
+            repeat
+    on replace:
+        alpha 1.0
+        block:
+            ease 3.4 yoffset -7
+            ease 3.4 yoffset 0
+            repeat
+    on hide:
+        easeout 0.35 alpha 0.0
 
 transform day1_mac_right:
-    sprite_base(0.50)
-    xalign 0.78
+    xalign 0.78 yalign 1.0 zoom 0.5
+    on show:
+        alpha 0.0 yoffset 40
+        easein 0.7 alpha 1.0 yoffset 0
+        block:
+            ease 3.4 yoffset -7
+            ease 3.4 yoffset 0
+            repeat
+    on replace:
+        alpha 1.0
+        block:
+            ease 3.4 yoffset -7
+            ease 3.4 yoffset 0
+            repeat
+    on hide:
+        easeout 0.35 alpha 0.0
 
 transform day2_group_left:
-    sprite_base(0.46)
-    xalign 0.10
+    xalign 0.1 yalign 1.0 zoom 0.46
+    on show:
+        alpha 0.0 yoffset 40
+        easein 0.7 alpha 1.0 yoffset 0
+        block:
+            ease 3.4 yoffset -7
+            ease 3.4 yoffset 0
+            repeat
+    on replace:
+        alpha 1.0
+        block:
+            ease 3.4 yoffset -7
+            ease 3.4 yoffset 0
+            repeat
+    on hide:
+        easeout 0.35 alpha 0.0
 
 transform day2_group_left_center:
-    sprite_base(0.46)
-    xalign 0.30
+    xalign 0.3 yalign 1.0 zoom 0.46
+    on show:
+        alpha 0.0 yoffset 40
+        easein 0.7 alpha 1.0 yoffset 0
+        block:
+            ease 3.4 yoffset -7
+            ease 3.4 yoffset 0
+            repeat
+    on replace:
+        alpha 1.0
+        block:
+            ease 3.4 yoffset -7
+            ease 3.4 yoffset 0
+            repeat
+    on hide:
+        easeout 0.35 alpha 0.0
 
 transform day2_group_center:
-    sprite_base(0.46)
-    xalign 0.50
+    xalign 0.5 yalign 1.0 zoom 0.46
+    on show:
+        alpha 0.0 yoffset 40
+        easein 0.7 alpha 1.0 yoffset 0
+        block:
+            ease 3.4 yoffset -7
+            ease 3.4 yoffset 0
+            repeat
+    on replace:
+        alpha 1.0
+        block:
+            ease 3.4 yoffset -7
+            ease 3.4 yoffset 0
+            repeat
+    on hide:
+        easeout 0.35 alpha 0.0
 
 transform day2_group_right_center:
-    sprite_base(0.46)
-    xalign 0.70
+    xalign 0.7 yalign 1.0 zoom 0.46
+    on show:
+        alpha 0.0 yoffset 40
+        easein 0.7 alpha 1.0 yoffset 0
+        block:
+            ease 3.4 yoffset -7
+            ease 3.4 yoffset 0
+            repeat
+    on replace:
+        alpha 1.0
+        block:
+            ease 3.4 yoffset -7
+            ease 3.4 yoffset 0
+            repeat
+    on hide:
+        easeout 0.35 alpha 0.0
 
 transform day2_group_right:
-    sprite_base(0.46)
-    xalign 0.90
+    xalign 0.9 yalign 1.0 zoom 0.46
+    on show:
+        alpha 0.0 yoffset 40
+        easein 0.7 alpha 1.0 yoffset 0
+        block:
+            ease 3.4 yoffset -7
+            ease 3.4 yoffset 0
+            repeat
+    on replace:
+        alpha 1.0
+        block:
+            ease 3.4 yoffset -7
+            ease 3.4 yoffset 0
+            repeat
+    on hide:
+        easeout 0.35 alpha 0.0

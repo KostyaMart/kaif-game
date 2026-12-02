@@ -3,6 +3,8 @@ label day_03:
     $ day3_liza_score = 0
     $ day3_tina_score = 0
     $ day3_yulia_score = 0
+    $ day3_lerka_score = 0
+    $ day3_dana_score = 0
 
     scene bg day3_room
     with fade

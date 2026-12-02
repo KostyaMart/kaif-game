@@ -1,6 +1,7 @@
 ﻿label start:
 
     show screen navigation_arrows
+    show screen atmosphere
 
     call prologue
     call day_01
