@@ -73,13 +73,13 @@ define config.has_voice = True
 
 ## Вход и выход в игровое меню.
 
-define config.enter_transition = dissolve
-define config.exit_transition = dissolve
+define config.enter_transition = Dissolve(0.25)
+define config.exit_transition = Dissolve(0.25)
 
 
 ## Переход между экранами игрового меню.
 
-define config.intra_transition = dissolve
+define config.intra_transition = Dissolve(0.25)
 
 
 ## Переход, используемый после загрузки слота сохранения.

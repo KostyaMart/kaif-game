@@ -122,7 +122,9 @@ transform hit_pulse_fx:
 
 label horror_hit:
     show screen hit_pulse
-    with tremor
+    show layer master at scene_tremble
+    pause 0.5
+    show layer master at scene_calm
     return
 
 
