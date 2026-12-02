@@ -160,6 +160,7 @@ style say_label:
     xalign gui.name_xalign
     yalign 0.5
     outlines [ (3, "#000000aa", 0, 2) ]
+    kerning 1.5
 
 style say_ctc:
     color gui.accent_color

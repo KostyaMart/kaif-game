@@ -166,11 +166,14 @@ transform content_in:
     alpha 0.0 yoffset 30
     easein 0.5 alpha 1.0 yoffset 0
 
-## Варианты выбора: поочерёдное появление.
+## Варианты выбора: поочерёдное появление и плавное исчезновение после выбора.
 transform choice_in(delay=0.0):
-    alpha 0.0 yoffset 50 zoom 0.98
-    pause delay
-    easein 0.55 alpha 1.0 yoffset 0 zoom 1.0
+    on show:
+        alpha 0.0 yoffset 50 zoom 0.98
+        pause delay
+        easein 0.55 alpha 1.0 yoffset 0 zoom 1.0
+    on hide:
+        easeout 0.3 alpha 0.0 yoffset -24
 
 ## Hover/idle для кнопок: лёгкое смещение и увеличение (события hover/idle
 ## получают только трансформы, висящие на кнопке).
@@ -194,15 +197,22 @@ transform btn_hover_center:
     on selected_hover:
         easein 0.22 zoom 1.04
 
-## Окно диалога: мягкое появление.
+## Окно диалога: выезжает снизу и мягко исчезает.
 transform say_window_in:
-    alpha 0.0 yoffset 24
-    easein 0.35 alpha 1.0 yoffset 0
+    on show:
+        alpha 0.0 yoffset 90
+        easein 0.45 alpha 1.0 yoffset 0
+    on hide:
+        easeout 0.3 alpha 0.0 yoffset 60
 
-## Имя говорящего: небольшой въезд.
+## Имя говорящего: небольшой въезд слева, исчезает вместе с окном.
 transform namebox_in:
-    alpha 0.0 xoffset -30
-    easein 0.35 alpha 1.0 xoffset 0
+    on show:
+        alpha 0.0 xoffset -40
+        pause 0.12
+        easein 0.4 alpha 1.0 xoffset 0
+    on hide:
+        easeout 0.2 alpha 0.0
 
 ## Индикатор "дальше" (если появится): пульсация.
 transform pulse:
