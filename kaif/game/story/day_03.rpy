@@ -68,6 +68,7 @@ label day_03:
     with fade
 
     show liza_base at day1_single_center
+    with dissolve
 
     "Лиза стояла прямо под подъездом."
     liza "Ты чего так долго?"
@@ -76,6 +77,9 @@ label day_03:
     "Я даже не успел ничего сказать в своё оправдание, просто побежал за ней."
 
     scene bg day3_outside_1
+    with dissolve
+
+    show liza_base at day1_single_center
     with dissolve
 
     "Мы выбежали со двора."
@@ -120,6 +124,9 @@ label day_03:
     scene bg day3_bush
     with dissolve
 
+    show liza_base at day1_single_center
+    with dissolve
+
     thought "Ахуеть."
     "Я никогда не испытывал такого."
     "Это как будто самый романтичный момент в моей жизни."
@@ -150,6 +157,9 @@ label day_03:
     "Лысый отошёл уже достаточно далеко, поэтому мы вылезли из кустов и пошли в его сторону."
 
     scene bg day3_outside_2
+    with dissolve
+
+    show liza_base at day1_single_center
     with dissolve
 
     "Через метров 60 он остановился."
@@ -189,6 +199,7 @@ label day_03:
     liza "До встречи."
     "Мы обнялись, и Лиза ушла."
     hide liza_base
+    with dissolve
     "Мне повезло, что она пошла в другую сторону от моего дома, и можно спокойно, без каких-то неловких ситуаций и разговоров идти домой."
     "..."
     thought "Пиздец."
@@ -218,6 +229,7 @@ label day_03:
     "И вот как раз под руку мне попались два до боли знакомых человека."
     show marpi_base at day1_pair_left
     show tina_base at day1_pair_right
+    with dissolve
     marpi "Привет, Арсений."
     thought "Бля, Марпич."
     thought "Кайф, сука."
@@ -620,6 +632,7 @@ label day_03:
     "Обычно это меня не волновало, но я сам не понимаю, почему я так запереживал."
     "Боковым зрением я увидел, что она уже идёт сюда, и судорожно спрятал телефон."
     show lerka_base at day1_single_center
+    with dissolve
     lerka "Привет, Арсений."
     ars "Привет."
     "Я встал с лавочки, чтобы поздороваться."
@@ -956,10 +969,12 @@ label day_03:
     thought "До встречи."
     thought "До встречи, Лерка."
     hide lerka_base
+    with dissolve
     "Она уже подошла открывать подъезд, и до меня только дошло."
     ars "Стой!"
     "Я подбежал поближе к ней."
     show lerka_base at day1_single_center
+    with dissolve
     lerka "Что случилось?"
     ars "Что ты делаешь завтра?"
     lerka "Вообще никаких планов."
@@ -990,6 +1005,7 @@ label day_03:
     ars "Тогда до завтра."
     lerka "До завтра."
     hide lerka_base
+    with dissolve
     "Мы разошлись."
     thought "Какая она ахуенная."
     thought "Это было лучшее свидание в моей жизни."
@@ -1041,6 +1057,7 @@ label day_03:
     with fade
 
     show dana_base at day1_single_center
+    with dissolve
     dana "Привет, Арсений."
     ars "Даров."
     dana "Как настроение сегодня?"
@@ -1283,6 +1300,7 @@ label day_03:
     dana "Пока."
     "Мы разошлись."
     hide dana_base
+    with dissolve
     "Я долго не задерживался и тоже сразу пошёл домой."
     "В голове было уже абсолютно пусто."
 

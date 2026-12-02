@@ -1,45 +1,4 @@
-transform day1_pair_left:
-    xpos -0.12
-    xanchor 0.0
-    yalign 0.0
-    zoom 0.82
-    yoffset 95
-
-
-transform day1_pair_right:
-    xpos 1.12
-    xanchor 1.0
-    yalign 0.0
-    zoom 0.82
-    yoffset 95
-
-
-transform day1_single_center:
-    xalign 0.5
-    yalign 0.0
-    zoom 0.92
-    yoffset 45
-
-
-transform day1_mac_left:
-    xpos -0.10
-    xanchor 0.0
-    yalign 0.0
-    zoom 0.80
-    yoffset 95
-
-
-transform day1_mac_right:
-    xpos 1.10
-    xanchor 1.0
-    yalign 0.0
-    zoom 0.80
-    yoffset 95
-
-
 label day_01:
-
-    $ day_01_dead = True
 
     scene bg black
     with fade
@@ -195,6 +154,7 @@ label day_01_eco:
 
     show vovan_base at day1_pair_left
     show liza_base at day1_pair_right
+    with dissolve
 
     thought "Ебать, Вован с Лизкой."
     "Я подошёл поближе. Увидев их выпученные от шока глаза, на моём лице невольно появилась улыбка, а кулаки уже потирали под носом."
@@ -282,6 +242,7 @@ label day_01_eco:
 
     show vovan_base at day1_pair_left
     show liza_base at day1_pair_right
+    with dissolve
 
     "Мы переместились в парк через дорогу."
     "По пути Вован рассказал какую-то смешную историю."
@@ -368,6 +329,7 @@ label day_01_eco:
     "Даже не попрощавшись, я ушёл в случайном направлении."
     hide vovan_base
     hide liza_base
+    with dissolve
     "Само собой, дел у меня никаких нет, просто я привык так говорить, когда хочу избежать неприятного мне диалога."
     jump day_01_route_menu
 
@@ -390,6 +352,7 @@ label day_01_mac:
     "И ровно в ту же секунду, когда я подошёл чуть ближе, он броско кинул на меня взгляд."
 
     show marpi_base at day1_mac_left
+    with dissolve
 
     thought "Ебать, Марпи!"
     "Марпи стоял в ступоре, выпятив на меня глаза."
@@ -423,6 +386,7 @@ label day_01_mac:
     "Правильный ответ только что вышел из двери."
 
     show tina_base at day1_mac_right
+    with dissolve
 
     thought "Ебать, Тинки Винки!"
     "Как только она заметила меня, так сразу заулыбалась."
@@ -480,6 +444,7 @@ label day_01_mac:
     "Они ушли."
     hide tina_base
     hide marpi_base
+    with dissolve
     "Во мне уже не осталось никаких моральных сил."
     thought "Я в заёбе."
     thought "Надо тоже поскорее отсюда уйти."
@@ -555,6 +520,7 @@ label day_01_after_routes:
     thought "Ебать."
 
     show dana_base at day1_single_center
+    with dissolve
 
     thought "Это ж Дана!!"
     "Она смотрела на меня так, будто я умер и вообще физически не мог тут появиться."
@@ -596,6 +562,7 @@ label day_01_after_routes:
     dana "Хорошо."
     "Мы попрощались."
     hide dana_base
+    with dissolve
     "Я ещё пару секунд смотрел ей вслед."
     thought "Нихуя."
     thought "Психолог."
@@ -660,6 +627,7 @@ label day_01_after_routes:
     "Сегодня она была, как всегда, красива."
 
     show lerka_base at day1_single_center
+    with dissolve
 
     ars "Привет, Лерка."
     "Она подошла ближе и обняла меня."
@@ -716,6 +684,7 @@ label day_01_after_routes:
     with dissolve
 
     show lerka_base at day1_single_center
+    with dissolve
 
     "Дальше мы шли молча."
     "Причём это было абсолютно комфортно, не чувствовалось какое-то давление без разговора."
@@ -758,6 +727,7 @@ label day_01_after_routes:
     with dissolve
 
     show lerka_base at day1_single_center
+    with dissolve
 
     "Мы дошли до развилки."
     lerka "Ладно, я тогда пойду домой."
@@ -765,6 +735,7 @@ label day_01_after_routes:
     ars "Давай."
     "Мы обнялись, и я остался один."
     hide lerka_base
+    with dissolve
     thought "Бля, надо было до дома проводить."
     thought "Сука, я тупанул."
     "С небольшим огорчением я отправился домой."
@@ -1029,7 +1000,7 @@ label day_01_ninth:
     "Я скорее был отшельником."
     "Но, наверное, это уже абсолютно неважно."
     "Концовка: Дрочка прозапас."
-    return
+    return "dead"
 
 
 label day_01_spare_misha:
@@ -1058,7 +1029,7 @@ label day_01_spare_misha:
 
     scene bg black
     with fade
-    return
+    return "continue"
 
 
 label day_01_end:
@@ -1067,4 +1038,4 @@ label day_01_end:
     with fade
 
     thought "Завтра важный день, мне нужен отдых."
-    return
+    return "continue"

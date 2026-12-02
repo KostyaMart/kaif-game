@@ -69,10 +69,63 @@ image bg day3_lera_outside = im.Scale("images/backgrounds/background_lera_outsid
 image bg day3_notarius = "bg day2_notarius"
 image bg day3_playground_night = "bg day2_109_dark"
 
-image liza_base = "images/characters/liza/liza_base.png"
-image vovan_base = "images/characters/vovan/vovan_base.png"
-image marpi_base = "images/characters/marpi/marpi_base.png"
-image tina_base = "images/characters/tina/tina_base.png"
-image dana_base = "images/characters/dana/dana_base.png"
-image lerka_base = "images/characters/lerka/lerka_base.png"
-image yulia_base = "images/characters/yulya/ukats_default.png"
+## Спрайты лежат на квадратных холстах 4096x4096, фигура занимает центральную
+## полосу. Обрезаем холст по фигуре, чтобы позиции и масштаб были предсказуемыми.
+## Рамка одна для всех, поэтому относительный рост персонажей сохраняется.
+## (Нижний край Лерки ниже: на её холсте внизу есть лишняя тонкая линия.)
+init python:
+    def sprite(path, bottom=4060):
+        return im.Crop((1350, 60, 1450, bottom - 60), path)
+
+image liza_base = sprite("images/characters/liza/liza_base.png")
+image vovan_base = sprite("images/characters/vovan/vovan_base.png")
+image marpi_base = sprite("images/characters/marpi/marpi_base.png")
+image tina_base = sprite("images/characters/tina/tina_base.png")
+image dana_base = sprite("images/characters/dana/dana_base.png")
+image lerka_base = sprite("images/characters/lerka/lerka_base.png", bottom=4000)
+image yulia_base = sprite("images/characters/yulya/ukats_default.png")
+
+## Высота кадра 2160. Фигура после обрезки ~4000 px, ноги у нижнего края экрана.
+transform sprite_base(z):
+    yalign 1.0
+    zoom z
+
+transform day1_single_center:
+    sprite_base(0.52)
+    xalign 0.5
+
+transform day1_pair_left:
+    sprite_base(0.50)
+    xalign 0.25
+
+transform day1_pair_right:
+    sprite_base(0.50)
+    xalign 0.75
+
+transform day1_mac_left:
+    sprite_base(0.50)
+    xalign 0.22
+
+transform day1_mac_right:
+    sprite_base(0.50)
+    xalign 0.78
+
+transform day2_group_left:
+    sprite_base(0.46)
+    xalign 0.10
+
+transform day2_group_left_center:
+    sprite_base(0.46)
+    xalign 0.30
+
+transform day2_group_center:
+    sprite_base(0.46)
+    xalign 0.50
+
+transform day2_group_right_center:
+    sprite_base(0.46)
+    xalign 0.70
+
+transform day2_group_right:
+    sprite_base(0.46)
+    xalign 0.90

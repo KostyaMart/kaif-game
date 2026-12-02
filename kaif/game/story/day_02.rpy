@@ -1,43 +1,3 @@
-transform day2_group_left:
-    xpos 0.06
-    xanchor 0.0
-    yalign 0.0
-    zoom 0.58
-    yoffset 135
-
-
-transform day2_group_left_center:
-    xpos 0.28
-    xanchor 0.5
-    yalign 0.0
-    zoom 0.58
-    yoffset 135
-
-
-transform day2_group_center:
-    xpos 0.50
-    xanchor 0.5
-    yalign 0.0
-    zoom 0.58
-    yoffset 135
-
-
-transform day2_group_right_center:
-    xpos 0.72
-    xanchor 0.5
-    yalign 0.0
-    zoom 0.58
-    yoffset 135
-
-
-transform day2_group_right:
-    xpos 0.94
-    xanchor 1.0
-    yalign 0.0
-    zoom 0.58
-    yoffset 135
-
-
 label day_02:
 
     $ day2_lerka_score = 0
@@ -126,6 +86,7 @@ label day_02:
     thought "Фух, заебыся."
 
     show lerka_base at day1_single_center
+    with dissolve
 
     "Я подошёл к Лере, она встала, чтобы обнять меня."
     lerka "Привет, Арсений."
@@ -446,6 +407,7 @@ label day_02_lerka_bad_date:
     scene bg day2_109_main
     with dissolve
     show lerka_base at day1_single_center
+    with dissolve
 
     "Лерка посмотрела в телефон, а потом резко на меня."
     lerka "Я совсем забыла, мне уже пора бежать."
@@ -459,6 +421,7 @@ label day_02_lerka_bad_date:
     ars "Давай, пока."
     "Это я уже говорил ей вслед."
     hide lerka_base
+    with dissolve
     "Я попросил у официанта счёт."
     thought "Пизда моим бабкам."
     "Хоть счёт был совсем небольшим, он сильно ударил по моему карману."
@@ -482,6 +445,7 @@ label day_02_lerka_good_date:
     scene bg day2_109_main
     with dissolve
     show lerka_base at day1_single_center
+    with dissolve
 
     lerka "Ты очень интересный собеседник."
     lerka "Мне кажется, мы мэтчимся."
@@ -530,6 +494,7 @@ label day_02_lerka_good_date:
     ars "Пока."
     "Она крепко обняла меня и быстрым шагом направилась к выходу."
     hide lerka_base
+    with dissolve
     "Я попросил у официанта счёт."
     "С учётом того, что мы платили каждый сам за себя, это не сильно ударило по моему бюджету."
     "Я сильно не задерживался и сразу отправился к выходу."
@@ -672,6 +637,7 @@ label day_02_afternoon:
     with dissolve
 
     show yulia_base at day1_single_center
+    with dissolve
 
     ars "Привет, Юля."
     yulia "А ти шо тут робиш?"
@@ -766,11 +732,13 @@ label day_02_afternoon:
             ars "Ладно, бля, не подумал, извини."
 
     hide yulia_base
+    with dissolve
 
     "Юля посмотрела мне за спину, улыбнулась и начала вставать."
     "Я обернулся и увидел Марпича с Вованом."
     show vovan_base at day1_pair_left
     show marpi_base at day1_pair_right
+    with dissolve
     "Они удивлённо, немного осуждающе, на меня смотрели."
     vovan "Привет, Арсений."
     marpi "Арсений, здарова."
@@ -782,6 +750,7 @@ label day_02_afternoon:
     "Марпи с Вованом засмеялись."
     vovan "Юля, привет."
     show yulia_base at day2_group_right
+    with dissolve
     yulia "Привіт, хлопчики."
     marpi "Привет, не ожидала тут такого друга встретить?"
     yulia "Ні, дякую за сюрприз."
@@ -808,6 +777,7 @@ label day_02_afternoon:
     hide marpi_base
     hide yulia_base
     show vovan_base at day1_single_center
+    with dissolve
     "Вован ехидно заулыбался."
     ars "Нахуй ты её позвал?"
     ars "Ты же знаешь, блять, как я к ней отношусь."
@@ -841,6 +811,7 @@ label day_02_afternoon:
             ars "Пошли."
 
     hide vovan_base
+    with dissolve
     scene bg day2_playground
     with dissolve
     show vovan_base at day2_group_left
@@ -848,6 +819,7 @@ label day_02_afternoon:
     show liza_base at day2_group_center
     show tina_base at day2_group_right_center
     show yulia_base at day2_group_right
+    with dissolve
     "Вернувшись к остальным, они уже здоровались с только что пришедшими Лизой и Тиной."
     thought "Пиздец, они красотки."
     "Может, это так действует банка пива, которую я уже выпил, или лёгкий флирт с Юлей меня раззадорил, но это выглядит мега сексуально."
@@ -925,6 +897,7 @@ label day_02_yulia_talk:
     scene bg day2_playground
     with dissolve
     show yulia_base at day1_single_center
+    with dissolve
     thought "Юлька."
     "Юля сидела на краю лавочки, но там ещё оставалось место ровно под меня."
     "Я сел возле неё, облокотился на свои ноги и пару секунд молчал."
@@ -1025,6 +998,7 @@ label day_02_yulia_talk:
             with dissolve
 
             hide yulia_base
+            with dissolve
             "Отойдя буквально на пару метров, я достал Мишу и начал процесс мочеиспускания."
             misha "Бля, Арсений, красавчик."
             misha "Ещё так разок, два, и мы её выебем."
@@ -1042,6 +1016,7 @@ label day_02_tina_marpi_talk:
     with dissolve
     show tina_base at day1_pair_left
     show marpi_base at day1_pair_right
+    with dissolve
     thought "Блять, они опять стоят вместе."
     "Тина с Марпичем будто не отходят друг от друга."
     "Я всё-таки решаю присоединиться к их беседе."
@@ -1129,6 +1104,7 @@ label day_02_tina_marpi_talk:
     ars "Ладно, ребята, кайфуйте."
     hide tina_base
     hide marpi_base
+    with dissolve
     "Я отошёл от них на несколько шагов в сторону остальных людей на площадке."
     jump day_02_liza_talk
 
@@ -1138,6 +1114,7 @@ label day_02_liza_talk:
     scene bg day2_playground
     with dissolve
     show liza_base at day1_single_center
+    with dissolve
     thought "Мать."
     "Все что-то увлечённо обсуждали."
     "Кроме Лизы."
@@ -1265,6 +1242,7 @@ label day_02_liza_talk:
     ars "Та конечно, без проблем."
     "Сказать мне уже было нечего, на этом наш разговор и закончился."
     hide liza_base
+    with dissolve
     jump day_02_evening_end
 
 
@@ -1336,6 +1314,7 @@ label day_02_evening_end:
 
     "Она пришла даже чуть раньше, чем надо."
     show dana_base at day1_single_center
+    with dissolve
     dana "Привет."
     ars "Привет ещё раз."
     "Дана села напротив меня, как будто мы реально на приёме."
