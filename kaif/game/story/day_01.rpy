@@ -126,6 +126,8 @@ label day_01_route_menu:
                 jump day_01_mac
 
     if day1_eco_done and not day1_mac_done:
+        scene bg day1_mc
+        with fade
         menu:
             "Куда пойти?"
             "За Мак":
@@ -453,7 +455,7 @@ label day_01_mac:
 
 label day_01_after_routes:
 
-    scene bg day1_atb_kassa
+    scene bg day1_mc
     with fade
 
     "После такой насыщенной прогулки я начал чувствовать серьёзный упадок сил."
@@ -464,6 +466,10 @@ label day_01_after_routes:
     thought "Как был долбоёбом, так им и остался."
     "Только сейчас я понял, как сильно мне хочется пить."
     "Я вспомнил, что тут как раз недалеко, буквально в минуте ходьбы, есть АТБ."
+
+    scene bg day1_atb_kassa
+    with fade
+
     "Автоматические двери открылись."
     "Стоило мне только зайти внутрь, как по телу пробежал холодный ветерок."
     "Кондиционер работал как надо."

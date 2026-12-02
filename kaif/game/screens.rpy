@@ -110,6 +110,11 @@ screen say(who, what):
 
         text what id "what"
 
+        ## Индикатор "дальше": пульсирующий ромб акцентного цвета.
+        text "◆":
+            style "say_ctc"
+            at pulse
+
 
     ## Если есть боковое изображение ("голова"), показывает её поверх текста.
     ## По стандарту не показывается на варианте для мобильных устройств — мало
@@ -128,6 +133,7 @@ style say_dialogue is default
 style say_thought is say_dialogue
 
 style namebox is default
+style say_ctc is default
 style namebox_label is say_label
 
 
@@ -153,6 +159,13 @@ style say_label:
     properties gui.text_properties("name", accent=True)
     xalign gui.name_xalign
     yalign 0.5
+    outlines [ (3, "#000000aa", 0, 2) ]
+
+style say_ctc:
+    color gui.accent_color
+    size 54
+    xalign 0.97
+    yalign 0.88
 
 style say_dialogue:
     properties gui.text_properties("dialogue")
@@ -165,6 +178,7 @@ style say_dialogue:
 
     ## Мягкая нейтральная тень под текстом: читаемость на светлых фонах.
     outlines [ (4, "#00000066", 2, 2) ]
+    line_spacing 10
 
 ## Экран ввода #################################################################
 ##
@@ -364,18 +378,13 @@ screen main_menu():
     ## заменять этот.
     tag menu
 
-    add gui.main_menu_background at menu_bg_drift
+    ## Фоновая сцена из игры с медленным дрейфом камеры.
+    add "bg day1_house" at menu_bg_drift
 
-    ## Эта пустая рамка затеняет главное меню.
-    frame:
-        style "main_menu_frame"
+    ## Нейтральное затенение слева под меню и по краям.
+    add Transform("images/fx/menu_shade.png", xysize=(3840, 2160))
 
-    ## Оператор use включает отображение другого экрана в данном. Актуальное
-    ## содержание главного меню находится на экране навигации.
-    fixed:
-        at menu_slide_in
-        use navigation
-
+    ## Название игры и акцентный штрих.
     if gui.show_name:
 
         vbox:
@@ -385,8 +394,15 @@ screen main_menu():
             text "[config.name!t]":
                 style "main_menu_title"
 
+            add "images/fx/title_line.png"
+
             text "[config.version]":
                 style "main_menu_version"
+
+    ## Навигация.
+    fixed:
+        at menu_slide_in
+        use navigation
 
 
 style main_menu_frame is empty
@@ -402,20 +418,25 @@ style main_menu_frame:
     background "gui/overlay/main_menu.png"
 
 style main_menu_vbox:
-    xalign 1.0
-    xoffset -60
-    xmaximum 2400
-    yalign 1.0
-    yoffset -60
+    xpos gui.navigation_xpos
+    ypos 150
+    spacing 6
 
 style main_menu_text:
     properties gui.text_properties("main_menu", accent=True)
 
 style main_menu_title:
     properties gui.text_properties("title")
+    font "fonts/RobotoSlab-Bold.ttf"
+    color gui.accent_color
+    outlines [ (6, "#000000cc", 4, 6) ]
+    xalign 0.0
 
 style main_menu_version:
     properties gui.text_properties("version")
+    color "#ffffffaa"
+    size 42
+    xoffset 8
 
 
 ## Экран игрового меню #########################################################

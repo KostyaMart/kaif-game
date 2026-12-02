@@ -59,19 +59,19 @@ define gui.interface_text_color = '#ffffff'
 ## Шрифты и их размеры #########################################################
 
 ## Шрифт, используемый внутриигровым текстом.
-define gui.text_font = "DejaVuSans.ttf"
+define gui.text_font = "fonts/RobotoSlab-Regular.ttf"
 
 ## Шрифт, используемый именами персонажей.
-define gui.name_text_font = "DejaVuSans.ttf"
+define gui.name_text_font = "fonts/RobotoSlab-Bold.ttf"
 
 ## Шрифт, используемый текстом вне игры.
-define gui.interface_text_font = "DejaVuSans.ttf"
+define gui.interface_text_font = "fonts/RobotoSlab-Regular.ttf"
 
 ## Размер нормального текста диалога.
 define gui.text_size = 66
 
 ## Размер имён персонажей.
-define gui.name_text_size = 90
+define gui.name_text_size = 84
 
 ## Размер текста в пользовательском интерфейсе.
 define gui.interface_text_size = 66
@@ -83,7 +83,7 @@ define gui.label_text_size = 72
 define gui.notify_text_size = 48
 
 ## Размер заголовка игры.
-define gui.title_text_size = 150
+define gui.title_text_size = 300
 
 
 ## Главное и игровое меню. #####################################################
@@ -108,8 +108,8 @@ define gui.textbox_yalign = 1.0
 ## Местоположение имени говорящего персонажа по отношению к текстовому окну.
 ## Это могут быть целые значения в пикселях слева и сверху от начала окна или
 ## процентное отношение, например, 0.5 для центрирования.
-define gui.name_xpos = 720
-define gui.name_ypos = 0
+define gui.name_xpos = 744
+define gui.name_ypos = -64
 
 ## Горизонтальное выравнивание имени персонажа. Это может быть 0.0 для
 ## левоориентированного, 0.5 для центрированного и 1.0 для правоориентированного
@@ -123,7 +123,7 @@ define gui.namebox_height = None
 
 ## Границы окна, содержащего имя персонажа слева, сверху, справа и снизу по
 ## порядку.
-define gui.namebox_borders = Borders(5, 5, 5, 5)
+define gui.namebox_borders = Borders(54, 12, 54, 18)
 
 ## Если True, фон текстового окна будет моститься (расширяться по эффекту
 ## плитки). Если False, фон текстового окна будет фиксированным.
@@ -134,7 +134,7 @@ define gui.namebox_tile = False
 ## значения в пикселях слева и сверху от текстового окна или процентное
 ## отношение, например, 0.5 для центрирования.
 define gui.dialogue_xpos = 804
-define gui.dialogue_ypos = 150
+define gui.dialogue_ypos = 138
 
 ## Максимальная ширина текста диалога в пикселях.
 define gui.dialogue_width = 2232
@@ -253,7 +253,7 @@ define gui.file_slot_rows = 2
 
 ## Местоположение левого края навигационных кнопок по отношению к левому краю
 ## экрана.
-define gui.navigation_xpos = 120
+define gui.navigation_xpos = 240
 
 ## Вертикальная позиция индикатора пропуска.
 define gui.skip_ypos = 30
